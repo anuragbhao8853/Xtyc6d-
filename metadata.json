@@ -1,0 +1,6 @@
+{
+  "name": "ANURAG CHAT",
+  "description": "ANURAG CHAT — Connect. Chat. Share. Secure real-time messaging with end-to-end encryption, group chats, voice & video calls, status updates, and official WhatsApp integration.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
