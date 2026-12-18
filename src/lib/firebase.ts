@@ -5,11 +5,16 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
   sendEmailVerification,
+  signInWithCredential,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
+  signInWithPopup as firebaseSignInWithPopup,
+  signOut as firebaseSignOut,
   updateProfile,
+  type Auth,
+  type AuthProvider,
 } from 'firebase/auth';
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
@@ -19,15 +24,34 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
+export const signInWithPopup = async (authInstance: Auth, provider: AuthProvider) => {
+  if (Capacitor.isNativePlatform() && provider instanceof GoogleAuthProvider) {
+    const result = await FirebaseAuthentication.signInWithGoogle();
+    const idToken = result.credential?.idToken;
+    if (!idToken) {
+      throw new Error('No ID token returned from native Google Sign-In');
+    }
+    const credential = GoogleAuthProvider.credential(idToken);
+    return signInWithCredential(authInstance, credential);
+  }
+  return firebaseSignInWithPopup(authInstance, provider);
+};
+
+export const signOut = async (authInstance: Auth) => {
+  if (Capacitor.isNativePlatform()) {
+    await FirebaseAuthentication.signOut();
+  }
+  return firebaseSignOut(authInstance);
+};
+
 export {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   sendEmailVerification,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
   updateProfile,
 };
+
 
 export enum OperationType {
   CREATE = 'create',
