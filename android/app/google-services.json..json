@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "936126227411",
+    "project_id": "modular-range-ghl8x",
+    "storage_bucket": "modular-range-ghl8x.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:936126227411:android:269331f7bd54efd50f4526",
+        "android_client_info": {
+          "package_name": "com.anuragchat.messenger"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "936126227411-hao02f9mulehsnicrbc17tnrr4ojg8a7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.anuragchat.messenger",
+            "certificate_hash": "9f42ff2d4cc3910894faa26156b1fbe177bb1373"
+          }
+        },
+        {
+          "client_id": "936126227411-s03uvflrccu3mg737ektgl8v5vcib6pm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXZXa3dtOqtsDA5roK6hdgOfpBuu0UXOM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "936126227411-s03uvflrccu3mg737ektgl8v5vcib6pm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
