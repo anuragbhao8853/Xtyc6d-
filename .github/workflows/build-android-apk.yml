@@ -38,18 +38,11 @@ jobs:
         run: chmod +x android/gradlew
 
       
-      - name: Generate Debug Keystore & Print SHA-1      
+       - name: Restore Permanent Debug Keystore     
         run: |
           mkdir -p ~/.android
-          keytool -genkey -v -keystore ~/.android/debug.keystore \
-            -storepass android -alias androiddebugkey -keypass android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-          keytool -list -v -keystore ~/.android/debug.keystore \
-            -alias androiddebugkey -storepass android -keypass android | grep "SHA1:"
-          echo "=== BASE64 KEYSTORE ==="
-          base64 -w 0 ~/.android/debug.keystore
-          echo ""
+          echo "${{ secrets.DEBUG_KEYSTORE_BASE64 }}" | base64 -d > ~/.android/debug.keystore
+          
 
       - name: Build Debug APK
         run: cd android && ./gradlew assembleDebug
