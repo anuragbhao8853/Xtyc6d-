@@ -26,7 +26,10 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const signInWithPopup = async (authInstance: Auth, provider: AuthProvider) => {
   if (Capacitor.isNativePlatform() && provider instanceof GoogleAuthProvider) {
-    const result = await FirebaseAuthentication.signInWithGoogle();
+    const result = await FirebaseAuthentication.signInWithGoogle({
+  useCredentialManager: false,
+});
+    
     const idToken = result.credential?.idToken;
     if (!idToken) {
       throw new Error('No ID token returned from native Google Sign-In');
